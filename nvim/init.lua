@@ -106,6 +106,10 @@ vim.keymap.set('n', 'J', 'mzJ`z')
 
 vim.keymap.set('n', '<F5>', ':make run<CR>:copen 10<CR>', { noremap = true, silent = true })
 
+vim.keymap.set('n', '<Leader>`', function() 
+	vim.cmd('botright split | term')
+	vim.bo.bufhidden = 'wipe'
+end, { silent = true })
 vim.keymap.set('t', '<Leader><Esc>', [[<C-\><C-n>]], { noremap = true, silent = true })
 
 vim.keymap.set("i", "<c-space>", function() vim.lsp.completion.get() end)
