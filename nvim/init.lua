@@ -106,7 +106,7 @@ vim.keymap.set('n', 'J', 'mzJ`z')
 
 vim.keymap.set('n', '<F5>', ':make run<CR>:copen 10<CR>', { noremap = true, silent = true })
 
-vim.keymap.set('n', '<Leader>`', function() 
+vim.keymap.set('n', '<Leader>`', function()
 	vim.cmd('botright split | term')
 	vim.bo.bufhidden = 'wipe'
 end, { silent = true })
@@ -153,7 +153,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 vim.lsp.enable("emmylua_ls")
 
 local clangd_opts = {
-	capabillities = {
+	capabilities = {
 		offsetEncoding = { "utf-8", "utf-16" },
 		textDocument = {
 		  completion = {
@@ -162,7 +162,7 @@ local clangd_opts = {
 		}
 	}
 }
+vim.lsp.config("clangd", clangd_opts)
 if not vim.lsp.is_enabled('clangd') then
-	vim.lsp.enable("clangd", clangd_opts)
+	vim.lsp.enable("clangd")
 end
-
